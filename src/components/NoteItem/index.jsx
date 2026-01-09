@@ -3,7 +3,6 @@ import { deleteNote } from '../../redux/actions/noteActions'
 // import style from './NoteItem.module.css'
 
 function NoteItem({note, deleteNote, setEditingNoteId}){
-    console.log(note)
     return(
         <div>
             <h3>{note.title}</h3>
