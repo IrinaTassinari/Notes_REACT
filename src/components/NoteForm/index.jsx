@@ -3,12 +3,14 @@ import style from './NoteForm.module.css'
 import { connect } from 'react-redux'
 import {addNote, updateNote} from '../../redux/actions/noteActions.js'
 
-function NoteForm({addNote, updateNote,editingNote, setEditingNote }){
+function NoteForm({addNote, updateNote,editingNote, setEditingNoteId }){
     const [note,setNote] = useState({title:'', content: ''})
 
     useEffect(() => {
      if(editingNote){
         setNote(editingNote)
+     } else{
+        setNote({title:'', content: ''})
      }
     }, [editingNote])
 
@@ -24,11 +26,11 @@ function NoteForm({addNote, updateNote,editingNote, setEditingNote }){
         event.preventDefault()
         if(editingNote){
             updateNote(editingNote.id, note) 
-            setEditingNote(null)
+            setEditingNoteId(null)
         }else{
             addNote({...note, id: Date.now()})
         }
-        setNote({title: '', content: ''})
+        // setNote({title: '', content: ''})
     }
 
     return(
